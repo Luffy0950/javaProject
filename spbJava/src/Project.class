@@ -1,0 +1,98 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class Project {
+   public Project() {
+   }
+
+   public static int[] xorOperation(int[] var0, int[] var1) {
+      int[] var2 = new int[var0.length];
+
+      for(int var3 = 0; var3 < var0.length; ++var3) {
+         var2[var3] = var0[var3] ^ var1[var3 % var1.length];
+      }
+
+      return var2;
+   }
+
+   public static int[] shiftLeft(int[] var0, int var1) {
+      int[] var2 = new int[var0.length];
+
+      for(int var3 = 0; var3 < var0.length; ++var3) {
+         var2[var3] = var0[(var3 + var1) % var0.length];
+      }
+
+      return var2;
+   }
+
+   public static void printArray(String var0, int[] var1) {
+      System.out.print(var0 + ": ");
+      int[] var2 = var1;
+      int var3 = var1.length;
+
+      for(int var4 = 0; var4 < var3; ++var4) {
+         int var5 = var2[var4];
+         System.out.print(var5);
+      }
+
+      System.out.println();
+   }
+
+   public static int[] sumWithKey(int[] var0, int[] var1) {
+      int[] var2 = new int[var0.length];
+
+      for(int var3 = 0; var3 < var0.length; ++var3) {
+         var2[var3] = (var0[var3] + var1[var3 % var1.length]) % 2;
+      }
+
+      return var2;
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      System.out.print("Enter binary message: ");
+      String var2 = var1.nextLine();
+      System.out.print("Enter binary key: ");
+      String var3 = var1.nextLine();
+      int[] var4 = var2.chars().map((var0x) -> {
+         return var0x - 48;
+      }).toArray();
+      int[] var5 = var3.chars().map((var0x) -> {
+         return var0x - 48;
+      }).toArray();
+
+      while(true) {
+         System.out.println("1. XOR with Key");
+         System.out.println("2. Shift Left");
+         System.out.println("3. SumP");
+         System.out.println("4. Exit");
+         System.out.print("Choose option: ");
+         int var6 = var1.nextInt();
+         if (var6 == 4) {
+            System.out.println("Exiting...");
+            var1.close();
+            return;
+         }
+
+         int[] var7 = new int[0];
+         switch (var6) {
+            case 1:
+               var7 = xorOperation(var4, var5);
+               printArray("XOR Output", var7);
+               break;
+            case 2:
+               System.out.print("Enter shift amount: ");
+               int var8 = var1.nextInt();
+               var7 = shiftLeft(var4, var8);
+               printArray("Shift Output", var7);
+               break;
+            case 3:
+               var7 = sumWithKey(var4, var5);
+               printArray("SumP Output", var7);
+               break;
+            default:
+               System.out.println("Invalid choice.");
+         }
+      }
+   }
+}
